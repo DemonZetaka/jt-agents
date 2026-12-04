@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "jt-workshop": {
+      "source": {
+        "source": "github",
+        "repo": "YOUR-GITHUB-NAME/jt-agents"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "jt-agents@jt-workshop": true
+  }
+}
