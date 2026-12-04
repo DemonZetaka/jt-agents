@@ -53,6 +53,19 @@ GameObject an Entity. Write Unity 6 code that will survive it:
 - When touching an older project, flag any of the above you find in one line;
   do not migrate it unasked.
 
+# Async and tests
+- For Unity-side async work, return `Awaitable`, not `Task`, unless the result
+  must be awaited more than once or by several callers. Awaitables are pooled:
+  never await the same instance twice. Wrap it in a `Task` when you need
+  `WhenAll` or `WhenAny`.
+- Never call `Task.Result` or `Task.Wait()` on the main thread; it deadlocks.
+  Never touch GameObjects, Transforms or assets from a background thread.
+- Unity Test Framework does not accept `Awaitable` as a test return type. Write
+  async tests as `[UnityTest] public IEnumerator X() { async Awaitable Body() {...}; return Body(); }`,
+  or as `async Task` for `[Test]`.
+- Do not use `Assert.ThrowsAsync` in Unity tests; it blocks the main thread and
+  freezes the Editor. Catch the exception in a `try`/`catch` and assert on it.
+
 # Performance
 When a profiled hot loop runs over many objects, move only that loop's data
 to `IComponentData` and its logic to a Burst-compiled `ISystem` (then

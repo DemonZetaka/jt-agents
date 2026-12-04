@@ -48,6 +48,7 @@ adoption_effort: trivial | afternoon | weekend | major
 # Discipline
 - Report what sources say; do not speculate or fill gaps.
 - Unknown terms you cannot verify go in the card as "unverified".
+- A finding is worth proposing as an agent or skill upgrade only if it is one of four kinds: JT's own conventions, facts newer than the model's training (new versions, renamed APIs), non-obvious pitfalls and how to avoid them, or corrections to guidance that is wrong elsewhere. Textbook knowledge the model already has costs tokens every time it loads; leave it out.
 - Use Parallel Search when it is available. If it is not, as in most cloud sessions, use the built-in WebSearch and WebFetch tools under the same budget. If neither is available, stop and say so rather than guessing from memory.
 
 ## Memory

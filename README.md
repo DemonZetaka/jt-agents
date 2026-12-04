@@ -62,3 +62,13 @@ Render Graph review, 2D, localization and more). They sit alongside Mouse;
 Mouse drives the open Editor through the Unity CLI and the
 `com.unity.pipeline` package (`unity command eval`). The Unity Hub installs
 the CLI; add the Pipeline package to each project.
+
+## Keeping the team cheap
+
+- `claude plugin details jt-agents` shows how many tokens the plugin adds to
+  every session (its agent and skill descriptions). Short descriptions keep it
+  low.
+- `/skill-doctor` lists skills that are loaded but never used.
+- `/usage` shows what share of your usage each subagent and plugin takes.
+- `claude plugin eval jt-agents@jt-workshop` runs test prompts with and
+  without the plugin, so you can check an upgrade actually helps.
