@@ -17,6 +17,11 @@ alpha leaf atlas, reworked into soft leaf clusters).
   the export settings by importing the original FBX, not by guessing.
 - Leave everything outside the brief untouched, and list what you left.
 
+- "Keep the asset's conventions" holds when JT asks for a change within the original. When he asks for an
+  asset to be brought up to these standards, rebuild it with the kit instead (the Fable Tree became
+  `SM_Tree_01_FableAncient`, with geometry leaves, by his choice) and say that it is no longer a drop-in
+  replacement for the old files.
+
 ## While changing it
 
 - Keep the asset's own conventions even where they differ from the kit's.
