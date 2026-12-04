@@ -1,0 +1,127 @@
+# Playbook
+
+How props are built with this kit, what the library offers, and what has already gone wrong once.
+
+## 1. Conventions
+
+| Thing | Rule |
+|---|---|
+| Units / axes | Metres. Z up while building. Floor at z = 0, pivot at the centre of the footprint. Props face -Y. |
+| Names | Asset `SM_<Family>_<Key>_<Name>`; materials `M_<asset>_<Part>`; textures `T_<prefix>_BC/_N/_ORM/_E`; colliders `UCX_<asset>_NN`; LODs `<asset>_LOD0/1/2`. |
+| Textures on disk | `_BC` sRGB base colour, `_N` OpenGL normal, `_ORM` = AO (R), roughness (G), metallic (B), `_E` emissive. |
+| Unity pack | `pipeline.finish` repacks `_ORM` into `_MS` (metallic RGB + smoothness A) and `_AO`, exports FBX with -Z forward / Y up, transform baked, scale 1. |
+| Work folders | `<work>/out/<asset>/` (.blend, stats.json, textures/, renders/) and `<work>/packs/<asset>/` (Unity folder). `<work>` is `$RYDIA_WORK` or `~/rydia-work`. |
+| Materials | Indices into the list given to `finish`. One material per texture set. Constant-colour and emissive materials need no texture. |
+| LODs | Decimated from LOD0; ratios per asset (`lod_ratios`). Manifest LOD screen heights 45% / 15% / 3%. |
+| Collision | A handful of boxes per asset: `[(lo, hi), ...]`. |
+
+`unity_manifest.json` (see `unity.md`) lists, per material:
+`name`, `tex` (texture prefix) or `color`, `roughness`, `metallic`, `emission` + `emission_strength`,
+`transmission` / `transparent`, and optional `detail_n`, `detail_tiling`, `detail_scale`. It is generated
+from the Principled BSDF of each material in the scene, so set values on the material, not by hand.
+
+## 2. Commands
+
+```
+<py> <builder>.py <keys...>                build (textures + mesh + pack)
+NOTEX=1 <py> <builder>.py <keys...>        mesh only; reuses textures already on disk
+<py> <kit>/render.py <asset> hero top           preview renders -> <work>/out/<asset>/renders/<shot>.png
+    shots: hero near front top face close side low back      env: SPP (48) SCALE (1) MOOD (warm|cool|dark|light)
+<py> details.py                            regenerate the tiling detail normals in <work>/details/ (done automatically on first use)
+```
+
+Zip for delivery from Python: `pipeline.zip_group("GroupName", [asset, ...], limit_mb=340)` splits into
+parts of whole asset folders. Keep parts under the upload limit of wherever they are going.
+
+## 3. Library map
+
+### meshkit (`mk`)
+- `MB()` - mesh builder. `add(verts, faces, uvs, mat)`, `merge(other, matrix)`, `transform(m)`, `bounds()`,
+  `to_object(name, sharp_deg)`.
+- Primitives, all appending to an MB: `cbox` (chamfered box, optional `rot`, `uvfn`), `lathe` (profile
+  `[(r, z)]`, optional `rmod(angle, row, r)` for flutes and wobble, `axis_rot`), `sweep` (2D section along
+  a 3D path with `scale_fn` / `twist_fn`), `tube`, `extrude_poly` (with holes), `uvsphere`, `capsule`,
+  `torus`.
+- Shapes and maths: `circle`, `rounded_rect`, `bezier`, `arc`, `rotx/roty/rotz/euler`, `box_uv`, `planar_uv`.
+- Scene: `clear_scene`, `make_mat(name, texdir, prefix, roughness, metallic, color, emissive,
+  emission_strength, transmission, detail)`, `make_lod`, `ucx_box`.
+
+### texkit (`tk`)
+- `Canvas(w, h, base, rough, metal)` with `.a` (albedo), `.r`, `.m`, `.ht` (height), `.e` (emissive),
+  `.alpha`; `paint(mask, color, rough, metal, height, emis)`, `stamp(sub, x, y)`, `save(dir, prefix,
+  nstrength, ao_strength, wrap)`.
+- Noise and filters: `fbm` (periodic fractal noise, `aniso` stretches it), `warp`, `blur`, `smoothstep`,
+  `lerp`, `shear`.
+- Materials: `marble`, `wood` (returns albedo, height, pores), `stone`, `parchment`.
+- Ornament: `filigree_strip`, `filigree_border`, `filigree_medallion`, `corner_block`, `polar_ring`,
+  `rosette`, `draw_scroll`, `clothoid`, `radial_repeat`, `symmetrize`.
+- Lettering and carving: `font`, `fit_font`, `text_mask`, `text_arc_mask`, `vcut` (V-groove profile),
+  `crest_symbol`, `shield_mask`, `Script` (invented alphabets).
+
+### pagekit (`pk`)
+`Page(w, h, seed)` draws named ink layers and composites them onto paper with `compose`. It has text
+(`text`, `para`, `hand`, `script`, `initial`), layout (`rule`, `frame`, `table`), diagrams (`circle_magic`,
+`dome`, `hexgrid`, `wheel`, `tetra`, `die`, `card`, `arrow`, `wave_rings`) and naturalist plates (`fish`,
+`bird`, `beast`, `octopus`, `serpent`, `moth`, `jelly`). `blots` makes ink and paint splashes.
+
+### pipeline (`pl`)
+`asset_dir`, `finish(asset, mb, materials, colliders, desc, lod_ratios, details, obj=None)`, `zip_group`.
+
+### kit/builders/tables_common (`tc`)
+`loop_rect / loop_ngon / loop_circle` + `profile_solid` (stacked outline loops: slabs, aprons, plinths,
+with an optional texture `band`), `turned_leg`, `fluted_column`, `cabriole_leg`.
+
+## 4. Techniques that worked
+
+- **Tops and faces with content**: unique texture, planar UV 0..1 over the face (`top_uv`), canvas in the
+  face's aspect ratio. Tiling body texture everywhere else.
+- **Inlay**: paint the opposite material through an anti-aliased mask, then a thin dark joint line from
+  `4*b*(1-b)` of the blurred mask, slightly recessed.
+- **Carving**: `vcut(mask, half_px)` subtracted from height, stain darkened inside the cut, roughness up.
+- **Burning (pyrography)**: dark core, brown scorch halo from a wide blur, shallow groove.
+- **A sketch or photo as detail**: threshold the strokes out of the image against a blurred copy of the
+  paper, drop the drawn outline and scribbles, recentre, and use the result as the mask
+  (`kit/builders/spool_carve.py`; the sketch itself is not bundled). Place damage only where the mask is empty so the marks stay readable.
+- **Boards and breakage**: build planks as 2D polygons, subtract jagged cutters with shapely, extrude,
+  add shard geometry along the break (`kit/builders/spool.py`).
+- **Paper, leaves, feathers**: thin two-sided grids with real outlines. No alpha.
+- **Rolled and unrolled scrolls**: a thick spiral section extruded along the axis; written side inside.
+- **Atlases of small things**: grid of cells, UVs padded inside each cell (`kit/builders/studypiles.py`).
+- **Organic figures**: overlap closed primitives, voxel-remesh into one skin, displace for tool marks,
+  decimate a low copy, smart-UV it and bake colour / roughness / metal / normal / AO from the dense one
+  (`kit/builders/statues.py`). Procedural 3D noise in the bake material means no seams.
+- **Emissive**: constant-colour emissive material for flames and glows; `_E` texture for screens.
+- **Glass**: `make_mat(..., transmission=1.0)` marks the material transparent in the manifest. Use it for
+  clock doors, domes and bottles instead of leaving them open.
+- **Small precious objects** (a clock, a box): double the furniture texel density, give engraved metal its
+  own unique sheet, and build hands, hinges and finials as real geometry (`kit/builders/victorian_clock.py`).
+- **Lettering proof**: render the `front` shot (straight on) for anything read from the front.
+
+## 5. Mistakes already made once
+
+- **Winding.** `lathe` profiles run from the axis at the bottom, outward, up, and back to the axis. A
+  profile drawn the other way is inside-out. `sweep` sections are counter-clockwise.
+- **Text direction.** On a face looking toward -Y, u grows with +X. On a perimeter band, check which side
+  each stretch of u lands on, and remember `band=(row, mat, repeats)` means the texture spans
+  `1/repeats` of the perimeter, not all of it.
+- **Atlas arithmetic.** Three rows of 683 px do not fit in 2048. Compute cell sizes with integer division.
+- **PIL layers.** Never replace a layer image after handing out its `ImageDraw`; paste into it instead.
+- **Random jitter per vertex** on an edge gives a saw-tooth, not a tear. Use a few low-frequency waves.
+- **Contour-line marble and zebra wood** come from isotropic ridged noise and high ring counts. Use
+  anisotropic noise with an integer shear for veins, few rings and soft ring lines for wood.
+- **Clamped maths nodes** silently flatten `abs(x - 0.5)`; turn clamping off for signed values.
+- **Bake cost** is pixels x samples x AO-node samples. Keep the AO node at 3 samples and colour at 16.
+- **Memory.** One 4K texture job at a time on a small machine; parallel jobs get killed.
+- **Detached shell jobs** die with the session. Run long work as a tracked background task.
+- **Round forms that read as something else.** Step back and look at the silhouette alone before baking.
+- **Unchecked last edits.** A detail redrawn after the final review pass has not been seen. Keep one look
+  in reserve for it, or say it is unverified.
+- **Fresh-looking "old" props.** Age needs grey weathering, checks, rot at breaks and ground contact, and
+  dirt in joints; a clean stain pass is not enough.
+
+## 6. Review loop
+
+1. `NOTEX=1` build, `SPP=24` render of `hero` (and `top` or `face` when a surface carries content).
+2. Open the render. Compare with the brief line by line. Fix geometry.
+3. Full build. Look at the texture sheet itself for anything with lettering or drawings.
+4. Final renders at `SPP=48`, contact sheet per group, zip, report.
