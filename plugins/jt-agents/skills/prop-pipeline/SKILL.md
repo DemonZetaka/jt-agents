@@ -22,6 +22,8 @@ This file is the procedure. The details live beside it:
   built with this kit.
 - `kit/`: the toolkit. `kit/builders/_template.py` is the starting point for
   a new prop; the other builders are finished examples.
+- `reference/JOB-LOG.md`: every job built so far, what JT said about each,
+  and what is still unproven. Read the nearest entry before a new job.
 
 JT corrects this process as he uses it. When he changes a step, record the
 change in your memory and propose the edit to this file. JT approves before
@@ -168,6 +170,8 @@ code with no guards, so it belongs on a machine without private files.
 ## 10. Remember
 
 - In `props.md`, log the prop type, the approach, and what worked or failed.
+  If the file is empty, start it from the matching entries in
+  `reference/JOB-LOG.md`.
 - In `export.md`, record any import setting confirmed in Unity, and the
   project where it was confirmed.
 - In `tool-notes.md`, record where the Python environment and the kit are on
