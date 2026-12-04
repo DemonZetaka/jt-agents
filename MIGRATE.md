@@ -34,6 +34,10 @@ in its frontmatter, ignoring case) and the plugin's file in
 
 ## Step 2: Create the prop-pipeline skill
 
+Skip this step if `plugins/jt-agents/skills/prop-pipeline/SKILL.md` already
+has a section called "0. Find the kit and its Python". That is the working
+pipeline with its toolkit (v1.2.0 onward); do not overwrite it.
+
 Read Rydia's prompt body from JT's file.
 
 - If it contains the step-by-step prop-building procedure (Blender build

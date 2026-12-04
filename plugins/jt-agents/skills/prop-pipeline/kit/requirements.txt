@@ -1,0 +1,6 @@
+# Python 3.11 exactly (the bpy 4.2 wheel is built for 3.11 only)
+bpy==4.2.0
+numpy
+pillow
+scipy
+shapely
