@@ -85,3 +85,17 @@ scene. Set values on the material in the builder; never edit the file by hand.
 None of the packs built with this kit have been opened in Unity by Rydia.
 Record the first confirmed import, and anything that differed from this
 file, in `export.md`.
+
+Prove the pipeline in Unity before batching. For a new asset family, or a
+new project, deliver ONE representative pack first and have it imported
+before building the rest of the set; ten packs with the same mistake are ten
+fixes. Report it as a table: name | size (m) | triangles per LOD | materials
+| colliders | file.
+
+On JT's PC with the Unity CLI and the Pipeline package installed, you can
+check the import yourself instead of handing JT the checklist:
+`unity command eval --code '<C#>'` runs C# in the open Editor, so load the
+imported prefab or model with `AssetDatabase` and return its renderer bounds
+size, its rotation and its material shaders. Compare them with the brief and
+record the result in `export.md`. In a cloud session there is no Editor; say
+so.

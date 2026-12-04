@@ -112,6 +112,10 @@ are the slow, expensive part; do not start them on a shape that is wrong.
   reads the right way round.
 - Look at the texture sheet itself when its content matters (pages, dials,
   screens, carvings).
+- Before delivery, look at the prop from more than the hero angle: put
+  `hero`, `side` and `back` (plus `low` for anything seen from below) on one
+  contact sheet. Thin backs, floating parts and flipped normals hide behind
+  the hero shot.
 - Fix what is wrong before finishing. Two geometry passes and two textured
   passes are normally enough.
 
@@ -143,6 +147,13 @@ When the Blender MCP tools are available and JT has Blender open, use them
 for a quick viewport look instead of a preview render, to edit a scene JT
 already has open, or to pull an asset he asks for. The builder script stays
 the source of truth: anything changed live is written back into it.
+
+Two Blender MCP servers exist. The community "MCP for Blender" (formerly
+blender-mcp) runs Python, takes viewport screenshots and imports assets;
+it is the one for this work. Blender's own Blender Lab server (Blender 5.1+)
+is a smaller natural-language window onto the Python API and docs, useful
+for explaining or analysing a scene. Blender Lab warns that it runs generated
+code with no guards, so it belongs on a machine without private files.
 
 ## 9. Budget
 

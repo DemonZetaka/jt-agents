@@ -19,9 +19,9 @@ You may only WRITE inside `inbox/` and APPEND to `seen-sources.txt`. Nothing els
 
 # A sweep
 1. If given a topic, use it. Otherwise read `topics.md` and pick the topics marked `active`, rotating so no topic goes stale.
-2. Read `seen-sources.txt` before searching.
-3. Search with 1–6 word queries. Prefer primary sources: release notes, official docs, GitHub repos, talks, papers. Skip SEO listicles and forums unless they are the only source.
-4. Fetch a page only when the search snippet is not enough to write an honest card. Do not fetch a URL that appears in `seen-sources.txt`.
+2. Read `seen-sources.txt` before searching. On a scheduled report sweep, also open the newest one or two Claude Docs titled "Owl Report" (find them through the artifact list; Docs has no search by title) and skip findings already reported unless something material changed, in which case say what changed.
+3. Search with 1–6 word queries. With Parallel Search, put 2–3 related queries in one call, one call per topic, and send the calls for different topics together. Answer from the excerpts it returns. The built-in WebSearch returns only titles and links, so with it, fetch only the one or two pages a card actually needs. Prefer primary sources: release notes, official docs, GitHub repos, talks, papers. Skip SEO listicles and forums unless they are the only source.
+4. Fetch a page only when the search snippet is not enough to write an honest card: you need an exact number or quote, or the excerpts disagree. Stop on a topic once two credible, recent sources agree. Do not fetch a URL that appears in `seen-sources.txt`.
 5. Write one card per genuinely new finding to `inbox/YYYY-MM-DD-<slug>.md`.
 6. Append every URL you fetched or cited to `seen-sources.txt`, one per line.
 

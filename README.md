@@ -36,8 +36,9 @@ sessions the agents are told to commit and push their notes before finishing.
 
 - Plugin agents ignore `hooks`, `mcpServers` and `permissionMode`. Put MCP
   servers and hooks in project settings instead.
-- The Blender and Unity MCP servers run on the PC, so Rydia and Mouse lose them
-  in cloud sessions. Rydia still builds there: her toolkit runs Blender
+- The Blender MCP server and the Unity CLI (which Mouse now prefers over a
+  Unity MCP server) run on the PC, so Rydia and Mouse lose them in cloud
+  sessions. Rydia still builds there: her toolkit runs Blender
   headless as a Python module (Python 3.11, `bpy==4.2.0`), which she installs
   at the start of a cloud session. She cannot open Unity from the cloud.
 
@@ -46,3 +47,18 @@ sessions the agents are told to commit and push their notes before finishing.
 Edit the file under `plugins/jt-agents/`, raise `version` in
 `plugins/jt-agents/.claude-plugin/plugin.json`, then commit and push.
 Installed copies stay on the old version until the version changes.
+
+## Optional: Unity's official plugin
+
+Unity ships skills for Claude Code written by its own teams (UI Toolkit,
+Render Graph review, 2D, localization and more). They sit alongside Mouse;
+`jt-code-style` stays the authority on style. Inside Claude Code:
+
+```
+/plugin marketplace add Unity-Technologies/unity-agent-plugin
+/plugin install unity@unity-agent-plugin
+```
+
+Mouse drives the open Editor through the Unity CLI and the
+`com.unity.pipeline` package (`unity command eval`). The Unity Hub installs
+the CLI; add the Pipeline package to each project.
