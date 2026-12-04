@@ -26,43 +26,53 @@ audio step.
 ## 2. Write the script
 
 The hosts are two scholarly men in their thirties who know games and enjoy
-the material:
+the material. They are the same two hosts as the scheduled Owl Report:
 
-- **ALDEN** leads. He sets up each item and says why it matters.
-- **MARCUS** is the practitioner. He asks the question JT would ask, pushes
-  back when something is hype, and says what it would take to use.
+- **ASHFORD** (British, measured, a historian of ideas) leads. He sets up each
+  item and says why it matters.
+- **BENNETT** (American, a systems-minded engineer) is the practitioner. He
+  asks the question JT would ask, pushes back when something is hype, and says
+  what it would take to use.
 
 Rules:
 
-- About 2,000–2,300 words in total; that runs about 15 minutes.
-- Every spoken line starts with `ALDEN:` or `MARCUS:` on its own line. Notes
-  and headings start with `#`; nothing else is read aloud.
+- About 2,100–2,300 words in total; that runs about 15 minutes.
+- Every spoken line starts with `A:` (Ashford) or `B:` (Bennett) on its own
+  line. Notes and headings start with `#`; nothing else is read aloud.
 - Short turns, mostly one to three sentences, so it sounds like a
-  conversation.
-- No URLs, code or markdown in spoken lines. Say names the way a person would
-  ("Unity six", not "Unity 6.0.x").
+  conversation. They may speak to JT directly now and then.
+- No URLs, code or markdown in spoken lines. Spell out symbols and
+  abbreviations, and say names the way a person would ("Unity six", not
+  "Unity 6.0.x").
 - Each item covers what it is, why JT should care (name the project or agent
   it helps: Mouse, Rydia, Panel de Pon, Monkey's Paw and so on), and the one
   next step.
 - Open with a two-line rundown of the episode. Close with the one thing to do
   this week.
 
-Save the script as
-`C:\Users\Demon Zetaka\Documents\agent-hub\podcasts\YYYY-MM-DD.md`.
+Save the script as `podcasts/YYYY-MM-DD.md` in
+`C:\Users\Demon Zetaka\Documents\agent-hub\` on JT's PC, or in the working
+folder in a cloud session.
 
 ## 3. Make the audio
 
-`make_podcast.py` sits in the same folder as this file. It voices ALDEN and
-MARCUS with Microsoft's free online neural voices and joins the lines into one
-MP3.
+`make_podcast.py` sits in the same folder as this file. It voices both hosts
+offline with Kokoro, the same voices as the scheduled report, and writes one
+file.
 
-1. Check Python with `python --version`. If it's missing, stop and tell JT to
-   install Python 3 from python.org. Don't install it yourself.
-2. Install the voice package if needed: `python -m pip install --user edge-tts`.
-3. Run:
-   `python "<this skill's folder>\make_podcast.py" "<script .md>" "<same path, .mp3>"`
-4. If the voice service can't be reached, keep the script, say the audio step
-   failed and why, and move on. The script alone is still useful.
+1. Check Python with `python --version` (3.10 or later). If it is missing on
+   JT's PC, stop and tell JT to install Python 3 from python.org. Don't
+   install it yourself.
+2. Install the packages if needed: `python -m pip install --user kokoro-onnx soundfile`
+   (in a cloud session: `pip install --break-system-packages kokoro-onnx soundfile`).
+3. Run, as a background task because it takes about real time:
+   `python "<this skill's folder>/make_podcast.py" "<script .md>" "<same path, .mp3>"`
+   The first run downloads the voice model (about 120 MB) to
+   `~/.cache/owl-podcast/`. Without ffmpeg the episode is saved as a .wav
+   instead of an .mp3; that is fine.
+4. If the model cannot be downloaded or rendering fails, keep the script, say
+   the audio step failed and why, and move on. The script alone is still
+   useful.
 
 ## 4. Report
 

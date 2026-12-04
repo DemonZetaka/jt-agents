@@ -3,7 +3,7 @@
     "jt-workshop": {
       "source": {
         "source": "github",
-        "repo": "YOUR-GITHUB-NAME/jt-agents"
+        "repo": "DemonZetaka/jt-agents"
       }
     }
   },

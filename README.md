@@ -18,19 +18,33 @@ finished builders for earlier props.
 
 ## Set up
 
+Install on any machine (Claude Code 2.1.275 or later):
+
+```
+/plugin install jt-agents --marketplace DemonZetaka/jt-agents
+```
+
+First-time migration from older agent files:
+
 1. Push this folder to GitHub as `jt-agents`.
 2. On the PC, open Claude Code in this folder and say:
    "Read MIGRATE.md and follow it."
 3. In each project you want the team in, add the contents of
    `examples/project-settings.json` to the project's `.claude/settings.json`,
-   with your GitHub name in place of `YOUR-GITHUB-NAME`, and commit it. Cloud
+   and commit it. Cloud
    sessions on that project then install the plugin when they start.
 
 ## Memory
 
-All four agents use `memory: project`, so their notes live in each project at
-`.claude/agent-memory/<agent>/` and travel with the repository. In cloud
-sessions the agents are told to commit and push their notes before finishing.
+Mouse and Rydia use `memory: project`: their notes are about a codebase, so
+they live in each project at `.claude/agent-memory/<agent>/` and travel with
+the repository. In cloud sessions they commit and push their notes before
+finishing.
+
+Owl and Vicki use `memory: user`: their sweep ledger, budget split and culling
+notes span every project, so they live on the PC at
+`~/.claude/agent-memory/<agent>/`, beside the knowledge base. They have no
+shell, so they cannot keep notes from a cloud session.
 
 ## Limits in the cloud
 
