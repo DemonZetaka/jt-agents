@@ -99,6 +99,10 @@ with an optional texture `band`), `turned_leg`, `fluted_column`, `cabriole_leg`.
 
 ## 5. Mistakes already made once
 
+- **Normals guessed from colour.** Normal and AO maps come from the painted height channel (`Canvas.ht`).
+  Never derive them from an image's brightness, such as a photo JT supplies or an AI-made colour
+  texture: dark mortar is lower, but dark wood grain is not, and baked-in shadows turn into false relief.
+
 - **Winding.** `lathe` profiles run from the axis at the bottom, outward, up, and back to the axis. A
   profile drawn the other way is inside-out. `sweep` sections are counter-clockwise.
 - **Text direction.** On a face looking toward -Y, u grows with +X. On a perimeter band, check which side
