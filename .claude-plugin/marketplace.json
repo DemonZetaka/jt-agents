@@ -1,0 +1,13 @@
+json
+{
+  "name": "jt-workshop",
+  "description": "JT's personal agent team and skills for game dev and creative work",
+  "owner": { "name": "JT" },
+  "plugins": [
+    {
+      "name": "jt-agents",
+      "source": "./plugins/jt-agents",
+      "description": "Owl (scout), Vicki (librarian), Mouse (coder) and Rydia (3D props), plus JT's code-style skill"
+    }
+  ]
+}
