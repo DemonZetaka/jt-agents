@@ -106,10 +106,32 @@ JT's verdict: needs work.
   and its instruments, dietary and herbal medicine, paper money, a bamboo
   painting treatise, a mathematics treatise, the water clock).
 
-Version 2 was in progress when this log was written. JT renamed the piles
-and gave each concept an in-world author, so real historical names and
-dates stay off the pages. The names are in the private notes. Piles 1 to 4
-changed asset name, so they import as new assets beside the old ones.
+Version 2 (delivered 2026-12-03, builder `studypiles_v2.py`, kept with JT's
+private files because it carries his in-world names): 6,938 to 16,132 tris
+each. JT renamed the piles and gave each concept an in-world author, so real
+historical names and dates stay off the pages. The names are in the private
+notes. Piles 1 to 4 changed asset name, so they import as new assets beside
+the old ones.
+
+- Every device is broken in its own way: knocked-out corner with the board
+  showing, dead screen with writing in the dust, burn-in of an older
+  screen, collapsed picture, leaked display, missing keys and battery door,
+  tape, stickers, snapped and coat-hanger antennas, frayed and patched
+  cables, wax melted onto the casing.
+- Papers are torn, wormed and burnt in the mesh outline, about 300 tris a
+  sheet against 144 before. One blank aged sheet per atlas backs every page.
+- Chinese terms were limited to a list JT approved and each glyph was
+  checked for missing-character boxes. In-world names are in Latin letters
+  only; never invent characters for them.
+- A kit `cbox` cannot take a local dent. Use broken vents, splits and tape,
+  or build the panel as a grid.
+- Mesh-only previews of pale props need `MOOD=dark`.
+- A textured build is about 40 s a pile and a near render about a minute.
+- Not checked: page art for piles 1 and 7 beyond render size, the last
+  layout fix on pile 5's declaration sheet, LOD1 and LOD2, and some items
+  hidden in the near shot (pile 7's player, pile 6's ink spill). Papers read
+  a little pale under the preview lights.
+- JT had not given a verdict on version 2 when this was written.
 
 ### Cryptid statues (10): `builders/statues.py`
 
