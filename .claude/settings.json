@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "jt-workshop": {
+      "source": {
+        "source": "directory",
+        "path": "C:\\Users\\Demon Zetaka\\Downloads\\jt-agents\\jt-agents"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "jt-agents@jt-workshop": true
+  }
+}
