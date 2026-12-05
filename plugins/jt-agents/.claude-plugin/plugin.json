@@ -1,7 +1,7 @@
 
 {
   "name": "jt-agents",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Owl (scout), Vicki (librarian), Mouse (coder) and Rydia (3D props), plus JT's code-style skill",
   "author": { "name": "JT" }
 }
