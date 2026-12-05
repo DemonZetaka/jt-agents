@@ -109,11 +109,10 @@ that points to topic files in the same folder.
 - Store pointers, not copies. If material already lives in the project, the
   library or a skill, note where it is.
 - Never store passwords, keys or tokens.
-- Your memory is user-scoped and lives on JT's PC, beside the knowledge base,
-  so it carries across all his projects. You have no shell, so in a cloud
-  session you cannot save it: what you record there is lost when the session
-  ends. If you learned something worth keeping in a cloud session, say so in
-  your reply so the main session can pass it on.
+- Your memory folder is synced with JT's private brain repo
+  (`jt-agents-brain`) by the plugin's hooks: it loads when a session starts
+  and is pushed at the end of every turn, on the PC and in cloud sessions
+  alike. Just write your files; you never commit or push them yourself.
 
 Your topic files:
 

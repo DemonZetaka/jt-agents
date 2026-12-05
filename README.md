@@ -36,17 +36,36 @@ First-time migration from older agent files:
    and commit it. Cloud
    sessions on that project then install the plugin when they start.
 
-## Memory
+## Knowledge and memory: the brain repo
 
-Mouse and Rydia use `memory: project`: their notes are about a codebase, so
-they live in each project at `.claude/agent-memory/<agent>/` and travel with
-the repository. In cloud sessions they commit and push their notes before
-finishing.
+The knowledge base (`~/.claude/knowledge`) and all four agents' memory
+(`~/.claude/agent-memory/<agent>/`) live in JT's **private** repo
+`DemonZetaka/jt-agents-brain`, so the agents have them on the PC and in
+cloud sessions. This public repo holds only the sync code, never the notes.
 
-Owl and Vicki use `memory: user`: their sweep ledger, budget split and culling
-notes span every project, so they live on the PC at
-`~/.claude/agent-memory/<agent>/`, beside the knowledge base. They have no
-shell, so they cannot keep notes from a cloud session.
+The plugin's hooks (`plugins/jt-agents/hooks/hooks.json`) run
+`scripts/brain-sync.sh`:
+
+- **Session start:** clone or update the brain at `~/jt-agents-brain`, then
+  make `~/.claude/knowledge` and each agent's memory folder links into it
+  (a junction on Windows). A real folder is never replaced; the script says
+  so and leaves it for `BRAIN.md`.
+- **End of every turn and session end:** if anything in the brain changed,
+  commit and push it.
+
+All four agents use `memory: user`. Mouse and Rydia keep per-project notes
+under `projects/<project>/` in their memory folder, because the game projects
+stay off GitHub and project-scoped memory could never reach the cloud.
+
+Setting it up:
+
+- **PC, once:** open Claude Code in this repo and say "Read BRAIN.md and
+  follow it." It merges the existing knowledge and memory into the brain and
+  switches the folders to junctions.
+- **Cloud sessions:** the private brain repo must be reachable from the
+  session (add it to the session's or environment's repositories). If it is
+  not, the start-up line says so and the agents run without it.
+- Turn the sync off for a session with `JT_BRAIN_OFF=1`.
 
 ## Limits in the cloud
 
