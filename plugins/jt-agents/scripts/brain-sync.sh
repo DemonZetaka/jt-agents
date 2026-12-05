@@ -83,8 +83,17 @@ make_link() {
   fi
   mkdir -p "$(dirname "$link")" "$target"
   if is_windows; then
-    # mklink /J needs Windows-style paths; cygpath converts the Git Bash ones.
-    cmd //c mklink /J "$(cygpath -w "$link")" "$(cygpath -w "$target")" >/dev/null 2>&1 \
+    # A junction needs Windows-style paths; cygpath converts the Git Bash ones.
+    # Not `cmd //c mklink /J`: MSYS re-quotes its arguments for cmd, so a path
+    # with a space (C:\Users\Demon Zetaka) reaches mklink as an invalid switch.
+    # PowerShell gets each path as a single-quoted literal instead; a ' inside
+    # a path is doubled, which is how PowerShell escapes it.
+    local wlink wtarget
+    wlink="$(cygpath -w "$link" | sed "s/'/''/g")"
+    wtarget="$(cygpath -w "$target" | sed "s/'/''/g")"
+    powershell.exe -NoProfile -NonInteractive -Command \
+      "\$ErrorActionPreference = 'Stop'; New-Item -ItemType Junction -Path '$wlink' -Target '$wtarget' | Out-Null" \
+      >/dev/null 2>&1 \
       || warn "could not create junction $link"
   else
     ln -s "$target" "$link" || warn "could not create link $link"
