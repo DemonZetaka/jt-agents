@@ -10,8 +10,10 @@ sessions.
 | `jt-agents:mouse` | Coder | opus | high |
 | `jt-agents:rydia` | 3D prop builder | sonnet | high |
 
-Skills: `jt-agents:jt-code-style` (preloaded into Mouse) and
-`jt-agents:prop-pipeline` (preloaded into Rydia). The prop-pipeline skill
+Skills: `jt-agents:jt-code-style` (preloaded into Mouse),
+`jt-agents:prop-pipeline` (preloaded into Rydia) and
+`jt-agents:vicki-remember-this` (preloaded into Vicki: open a message with
+"Vicki please remember this." to file Chronomancer canon as Book or Game). The prop-pipeline skill
 carries Rydia's toolkit in `skills/prop-pipeline/kit/`: the mesh, texture and
 page libraries, the Unity pipeline, a commented template builder and the
 finished builders for earlier props.
