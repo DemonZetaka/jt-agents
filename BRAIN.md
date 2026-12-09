@@ -1,5 +1,9 @@
 # Move the knowledge base and agent memory into the brain repo
 
+> Since plugin 1.8.0 the session-start hook does steps 4 and 5 by itself for
+> `~/.claude/knowledge` and each agent memory folder. Use this file only for
+> a hands-on migration, such as Mouse's and Rydia's old per-project memory.
+
 Instructions for Claude Code, run once on JT's PC (Windows) from inside this
 repository. Afterwards the PC and every cloud session share one knowledge base
 and one memory per agent, kept in JT's private repo

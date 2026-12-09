@@ -48,8 +48,15 @@ The plugin's hooks (`plugins/jt-agents/hooks/hooks.json`) run
 
 - **Session start:** clone or update the brain at `~/jt-agents-brain`, then
   make `~/.claude/knowledge` and each agent's memory folder links into it
-  (a junction on Windows). A real folder is never replaced; the script says
-  so and leaves it for `BRAIN.md`.
+  (a junction on Windows). If one of those paths is still a normal folder
+  with notes in it, the script migrates it on the spot: backs it up to
+  `~/.claude/backup-brain-<time>/`, merges its notes into the brain (a note
+  that differs from the brain's copy is kept beside it as `*.pc-<date>.*`,
+  and secret-looking files are left out), renames the folder
+  `<name>.pre-brain-<time>` and puts the link in its place. If the link cannot
+  be made, the folder is put back as it was. Then it checks every team path
+  and prints a `WARNING` line for any that is still not linked. Set
+  `JT_BRAIN_AUTOMIGRATE=0` to get the old warn-only behaviour.
 - **End of every turn and session end:** if anything in the brain changed,
   commit and push it.
 
@@ -59,9 +66,9 @@ stay off GitHub and project-scoped memory could never reach the cloud.
 
 Setting it up:
 
-- **PC, once:** open Claude Code in this repo and say "Read BRAIN.md and
-  follow it." It merges the existing knowledge and memory into the brain and
-  switches the folders to junctions.
+- **PC:** nothing to do. The next Claude Code session migrates and links
+  the folders by itself. `BRAIN.md` is still there for a hands-on migration
+  (for example, Mouse's and Rydia's old per-project memory).
 - **Cloud sessions:** the private brain repo must be reachable from the
   session (add it to the session's or environment's repositories). If it is
   not, the start-up line says so and the agents run without it.
