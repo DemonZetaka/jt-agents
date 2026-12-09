@@ -154,10 +154,69 @@ with an optional texture `band`), `turned_leg`, `fluted_column`, `cabriole_leg`.
   Blender draws with numpy and saves through `bpy.data.images`.
 - **Fresh-looking "old" props.** Age needs grey weathering, checks, rot at breaks and ground contact, and
   dirt in joints; a clean stain pass is not enough.
+- **Bezier easing on computed shape keys.** Blender's default keyframe interpolation eases in and out between
+  keys, so a drain driven by computed per-step shapes slows at every step and the flow pulses (invisible in a
+  25 s clip, about once a minute in a 1 h one). Set every such keyframe to LINEAR.
+- **A reference feature missed silently.** The hourglass reference's lion-head column sculptures were never
+  built and nothing said so. List the reference's features before building (section 7) and report omissions.
 
-## 6. Review loop
+## 6. Animated props
+
+The kit has no animation support yet; this is the technique to implement in a builder (learned from an
+animated hourglass, built outside the kit). Keep it deterministic so one command still rebuilds the prop.
+
+- **Computed shapes as shape keys, LINEAR.** Sand, liquid and other per-step shapes are ordinary shape keys
+  computed in the builder, not a physics sim. Set interpolation to LINEAR on every fcurve keyframe of
+  computed keys (see the Bezier pulse in section 5). Check this on any clip driven by computed keys.
+- **Rigid motion on one parent.** A flip, spin or swing is a single rotating parent object over the meshes;
+  keep it separate from the shape-key flow.
+- **Constant volume.** What leaves one body is what builds the other, at a constant rate. Do not let a mass
+  collapse to a sliver mid-motion: keep it as one body that slides to its exit, volume held throughout.
+- **Named clips on shared data.** Several clips (e.g. `HourglassLoop`, `HourglassLoop_1h`) share the same
+  meshes and shape keys, so extra clips add almost nothing to file size. Name them for the engine. Keep a
+  small `Switch_Clip` text block in the .blend that sets the active clip and frame range.
+- **Seamless loops.** Make the model and textures symmetric under the loop's own motion (mirror copies;
+  UVs that look the same either way up), so the end pose equals frame 0 and the clip wraps unseen. Prove it
+  with a seam-comparison render of the first and last frames (the difference should be render-noise speckle
+  only), a contact sheet of checkpoint frames (e.g. 9 across a long clip), and a numeric volume / position
+  check. Do not render a full long loop.
+- **Mid-flip limit.** A rotationally symmetric sand shape cannot slide sideways along the glass wall while
+  the prop is tipped. Say so; fixing it needs a cloth or particle pass.
+- **Timing wording.** If the length or cycle is ambiguous ("1 hour": one drain, or two halves?), ask before
+  building a long clip. The cycle is one repeatable loop, not split into pieces.
+
+### glTF clip size (post-export step)
+
+Blender's glTF exporter samples every frame: a 108,000-frame (1 h at 30 fps) clip came out at 150 MB. After
+export, compact the clip as its own step: drop redundant (collinear or unchanged) samples from the animation
+accessors in the .glb, then verify playback against Blender's per-frame output within a tolerance (the
+hourglass reached about 42 MB at error under 0.0002) and record the size before and after in the report.
+The kit has no script for this yet; until one exists, treat it as a step to do and a kit TODO, and state in
+the delivery that it was done by hand or not done. Alternative: keep the clip short and loop it in the
+engine, if the timing allows.
+
+### Animated hero props: LODs and baked textures by default
+
+- **LODs.** An 825k-triangle animated hero shipped with none. It still gets LOD0/1/2. Decimation breaks
+  shape keys, so build LODs from the base mesh or bake the shape-key states, and check this before promising
+  animated LODs. State the triangle budget and LOD plan up front.
+- **Bake node shaders to textures.** Engines do not read Blender node shaders; the glTF materials of that
+  build were approximations. Bake BC / N / ORM / E from the UVs as the pipeline already does.
+
+## 7. Reference-feature checklist
+
+When JT supplies a reference (image, photo, sketch), before building:
+
+1. List every distinct feature in it, by name: sculpted figures, inlays, hardware, wear, text.
+2. Mark each as built, simplified, or left out, and why (budget, scale, not visible).
+3. Report every one that is simplified or left out in the delivery. A feature missing without a word is a
+   defect; one reported as left out is a judgement call JT can reverse.
+4. Tick the list again at the final review, against the render.
+
+## 8. Review loop
 
 1. `NOTEX=1` build, `SPP=24` render of `hero` (and `top` or `face` when a surface carries content).
-2. Open the render. Compare with the brief line by line. Fix geometry.
+2. Open the render. Compare with the brief line by line, and with the reference-feature list (section 7).
+   Fix geometry.
 3. Full build. Look at the texture sheet itself for anything with lettering or drawings.
 4. Final renders at `SPP=48`, contact sheet per group, zip, report.
