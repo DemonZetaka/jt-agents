@@ -141,10 +141,10 @@ You cannot call the other agents yourself, so do it in two parts.
 in what you just filed, in:
 
 - the shared knowledge base, `~/.claude/knowledge/`
-- Owl's memory, `~/.claude/agent-memory/owl/`
-- Mouse's and Rydia's memory in the current project,
-  `.claude/agent-memory/mouse/` and `.claude/agent-memory/rydia/`, if the
-  project has them
+- Owl's, Mouse's and Rydia's memory, `~/.claude/agent-memory/jt-agents-owl/`,
+  `~/.claude/agent-memory/jt-agents-mouse/` and
+  `~/.claude/agent-memory/jt-agents-rydia/` (Claude Code names plugin agents'
+  memory folders `jt-agents-<agent>`; all three span every project)
 
 **Hand the main session the question.** Notes only hold what an agent chose to
 keep. End your report with one specific question for the main session to put to
