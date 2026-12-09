@@ -96,6 +96,21 @@ with an optional texture `band`), `turned_leg`, `fluted_column`, `cabriole_leg`.
 - **Small precious objects** (a clock, a box): double the furniture texel density, give engraved metal its
   own unique sheet, and build hands, hinges and finials as real geometry (`kit/builders/victorian_clock.py`).
 - **Lettering proof**: render the `front` shot (straight on) for anything read from the front.
+- **Trees and other large organic heroes** (`kit/builders/tree_fable.py`): sweep tubes for trunk, roots and
+  limbs, voxel-remesh, then drive the displacement, an "unwound" fibre coordinate and any glow or groove
+  attributes from ONE procedural field so shape, texture and light agree. Bake to a ~20k game mesh in more
+  than one texture set when one set would fall far below texel density (split by height: the lower trunk is
+  what the player sees up close). Compute the detail-normal tiling from metres-per-UV, not by eye.
+- **Old trees need the same age story as old furniture**: grey weathering on upward ridges, earth and moss at
+  ground contact, dirt in crotches (from the baked AO), deep checks low down, and a break with rot.
+- **Foliage as geometry**: two-sided leaves on short twig sprays that lie ACROSS the crown surface, tilted
+  ~25 deg out, leaf normal close to the surface normal; an opaque core with a painted tiling foliage texture
+  fills the creases; soft normals 60 / 25 / 15 (cluster / crown / own). Build each LOD's foliage separately
+  (fewer, larger, simpler leaves); decimating leaves destroys them. Expect foliage to exceed the hero budget;
+  say so before building.
+- **Spirals and twists** read as "more twisted, less obvious" with several soft rounded flutes, about one turn
+  over the trunk, shallow relief; add drift in pitch, local wander and uneven spacing so it does not look
+  machined.
 
 ## 5. Mistakes already made once
 
@@ -120,6 +135,23 @@ with an optional texture `band`), `turned_leg`, `fluted_column`, `cabriole_leg`.
 - **Round forms that read as something else.** Step back and look at the silhouette alone before baking.
 - **Unchecked last edits.** A detail redrawn after the final review pass has not been seen. Keep one look
   in reserve for it, or say it is unverified.
+- **Leaves edge-on.** Sprays pointing straight out along the surface normal show their leaves edge-on and
+  leave the core bald. Lay them across the surface.
+- **Thorns at the ground line.** Roots cut at z = 0 where they are thin become spikes. Keep them broad where
+  the cut falls, and do not let a ground mound in a render hide a root flare JT drew.
+- **NaN from fractional powers.** Any value that can dip below zero - a float32 `np.sin(np.pi * t)` at
+  t = 1, a falloff like `1 - d / L` past its end - turns NaN under `** 0.5` or `** 0.75`, and NaN survives
+  multiplication by a zero mask. It shows as black or transparent rectangles. Clip to >= 0 before every
+  fractional power (hit twice on the Fable Tree leaf sheets).
+- **Pastel "old" bark.** Weathering applied a little everywhere washes a coloured bark to pastel; keep it on
+  upward ridges only. Voronoi cracks at one even scale read as a dragonfly-wing net: stretch them along the
+  grain and thin them. Ground-contact moss lands on every root tip unless gated by noise and height.
+- **Bright light emission turns white.** A pale emissive colour at strength ~1.5+ under AgX reads white; use a
+  saturated colour around 1.0-1.2 and let Bloom in Unity do the rest.
+- **UV density.** After `smart_project`, `uv.pack_islands(rotate=True, shape_method="CONCAVE")` packs
+  organic islands 15-20% tighter.
+- **Scripts for JT's own Blender.** Stock Blender's Python has no Pillow. A single-file script he runs in his
+  Blender draws with numpy and saves through `bpy.data.images`.
 - **Fresh-looking "old" props.** Age needs grey weathering, checks, rot at breaks and ground contact, and
   dirt in joints; a clean stain pass is not enough.
 
