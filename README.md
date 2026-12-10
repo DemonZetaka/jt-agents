@@ -26,6 +26,16 @@ Install on any machine (Claude Code 2.1.275 or later):
 /plugin install jt-agents --marketplace DemonZetaka/jt-agents
 ```
 
+Optional: `neon-usage`, a spacecraft-style usage console above the prompt, with a
+button for each agent to propose a task (needs `jt-agents` installed for the
+buttons to launch work):
+
+```
+/plugin install neon-usage --marketplace DemonZetaka/jt-agents
+```
+
+Skip this on a machine that already has it in `~/.claude/skills/neon-usage`.
+
 First-time migration from older agent files:
 
 1. Push this folder to GitHub as `jt-agents`.
