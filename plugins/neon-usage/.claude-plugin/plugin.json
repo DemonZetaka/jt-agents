@@ -1,0 +1,14 @@
+{
+  "name": "neon-usage",
+  "version": "0.2.0",
+  "description": "Spacecraft-style usage console above the prompt",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "budgetUsd": {
+      "type": "number",
+      "title": "Session budget (USD)",
+      "description": "The COST dial shows spend as a percentage of this amount.",
+      "default": 10
+    }
+  }
+}

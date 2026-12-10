@@ -8,6 +8,11 @@
       "name": "jt-agents",
       "source": "./plugins/jt-agents",
       "description": "Owl (scout), Vicki (librarian), Mouse (coder) and Rydia (3D props), plus JT's code-style skill"
+    },
+    {
+      "name": "neon-usage",
+      "source": "./plugins/neon-usage",
+      "description": "Spacecraft-style usage console above the prompt, with buttons to ask each agent for a task"
     }
   ]
 }
