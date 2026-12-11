@@ -3,6 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Request, Usage } from '../types'
 import { badge, CREW } from './crew'
+import { expire, merge } from './limits'
 import type { Agent } from './crew'
 
 const usage = atom({ plugin: 'neon-usage', key: 'usage' } as const, null)
@@ -136,9 +137,13 @@ const summary = (u: Usage, budget: number): string => {
 const refresh = async ($: EngineInterface): Promise<void> => {
   const reading = await $.session.usage()
   const now = await $.clock.now()
+  // Plan limits are account-wide, so pool them with the other sessions on this computer.
+  const shared = ((await $.store.get('limits')) ?? []) as Usage['limits']
+  const pooled = merge(shared, reading.rateLimits)
+  if (JSON.stringify(pooled) !== JSON.stringify(shared)) await $.store.set('limits', pooled)
   await update($, usage, () => ({
     context: reading.context.percent,
-    limits: reading.rateLimits,
+    limits: expire(pooled, now),
     cost: reading.cost?.usd,
     now,
   }))

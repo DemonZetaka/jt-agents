@@ -16,6 +16,7 @@ const BAND = {
 
 test('gauges, percentages and warning colours on every surface', async ($, on) => {
   mock.clock(on)
+  mock.store(on)
   on('session.usage', () => ({
     value: {
       startedAt: 0,
