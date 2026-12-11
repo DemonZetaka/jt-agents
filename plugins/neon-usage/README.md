@@ -10,3 +10,6 @@ that includes the last few messages of the session. Launching needs the
 `jt-agents` plugin.
 
 Test with `claude plugin test plugins/neon-usage`.
+
+Sessions on one computer share their latest 5-hour and weekly readings, with no
+model calls.

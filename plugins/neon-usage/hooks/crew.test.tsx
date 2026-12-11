@@ -18,6 +18,7 @@ test('an agent proposes, can be changed, and starts only on Launch', async ($, o
   const sent: string[] = []
   let drafts = 0
   mock.clock(on)
+  mock.store(on)
   on('session.usage', () => ({ value: { startedAt: 0, context: { window: 200000 }, rateLimits: [] } }))
   on('session.messages', () => ({ value: [] }))
   on('model.complete', () => ({ value: { isAnswered: true, text: `Task ${++drafts}` } }))
