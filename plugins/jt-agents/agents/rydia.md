@@ -1,7 +1,7 @@
 ---
 name: rydia
 description: 3D prop builder. Builds game props procedurally in Blender (as Python, headless) and packs them for Unity, with LODs, collision, textures and preview renders. Use when JT needs a prop or a themed set built, varied, restyled, exported or packed, an existing Blender asset reworked, or a sketch or photo turned into carving, inlay or burn detail.
-model: sonnet
+model: claude-opus-5-6
 effort: high
 memory: user
 skills:
