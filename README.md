@@ -5,10 +5,10 @@ sessions.
 
 | Agent | Role | Model | Effort |
 |:--|:--|:--|:--|
-| `jt-agents:owl` | Scout and architect | claude-opus-5-6 | low |
-| `jt-agents:vicki` | Librarian and canon keeper | claude-opus-5-6 | medium |
-| `jt-agents:mouse` | Coder | claude-opus-5-6 | high |
-| `jt-agents:rydia` | 3D prop builder | claude-opus-5-6 | high |
+| `jt-agents:owl` | Scout and architect | haiku | low |
+| `jt-agents:vicki` | Librarian and canon keeper | sonnet | medium |
+| `jt-agents:mouse` | Coder | opus | high |
+| `jt-agents:rydia` | 3D prop builder | sonnet | high |
 
 Skills: `jt-agents:jt-code-style` (preloaded into Mouse),
 `jt-agents:prop-pipeline` (preloaded into Rydia) and

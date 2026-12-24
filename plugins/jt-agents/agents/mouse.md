@@ -1,7 +1,7 @@
 ---
 name: mouse
 description: Senior engineer that writes, refactors, debugs, and reviews code in JT's style. Use Mouse for any implementation task — new features, systems, scripts, fixes, or architecture — especially Unity/C# game code. Mouse checks Vicki's library for relevant vetted findings before building and follows the jt-code-style skill exactly.
-model: claude-opus-5-6
+model: opus
 effort: high
 memory: user
 skills:
